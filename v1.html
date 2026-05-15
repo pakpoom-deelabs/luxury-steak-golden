@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Golden Prime — Fine Steak &amp; Dining</title>
+  <style>
+    /* ── Custom Properties ── */
+    :root {
+      --gold-light:   #f5e19a;
+      --gold:         #d4af37;
+      --gold-dark:    #9a7c1f;
+      --black:        #080808;
+      --surface-1:    #111111;
+      --surface-2:    #1a1a18;
+      --surface-3:    #242420;
+      --ivory:        #f5f0e8;
+      --ivory-dim:    #c8c0b0;
+      --red-accent:   #8b2020;
+      --font-display: 'Georgia', 'Times New Roman', serif;
+      --font-body:    'Trebuchet MS', 'Segoe UI', Arial, sans-serif;
+      --font-caps:    var(--font-body);
+      --ease-silk:    cubic-bezier(0.22, 1, 0.36, 1);
+      --section-pad:  clamp(64px, 10vw, 128px);
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      background: var(--black);
+      color: var(--ivory);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { display: block; width: 100%; object-fit: cover; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    /* ── Utility ── */
+    .gold { color: var(--gold); }
+    .gold-line {
+      display: block;
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0 auto 1.5rem;
+    }
+    .eyebrow {
+      font-family: var(--font-caps);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--ivory);
+      margin-bottom: 1.25rem;
+    }
+    .section-sub {
+      color: var(--ivory-dim);
+      font-size: 1.0625rem;
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+    }
+    .text-center { text-align: center; }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 36px;
+      font-family: var(--font-caps);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s var(--ease-silk);
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-dark));
+      background-size: 200% 100%;
+      background-position: 100% 0;
+      color: var(--black);
+    }
+    .btn-gold:hover { background-position: 0 0; transform: translateY(-2px); box-shadow: 0 12px 40px rgba(212,175,55,0.3); }
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+    }
+    .btn-outline:hover { background: rgba(212,175,55,0.1); transform: translateY(-2px); }
+
+    /* ── Gold Divider ── */
+    .gold-divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, var(--gold-dark) 30%, var(--gold) 50%, var(--gold-dark) 70%, transparent 100%);
+    }
+
+    /* ─────────────────────────────────────────────
+       NAV
+    ───────────────────────────────────────────── */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(20px, 5vw, 60px);
+      height: 72px;
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+    .nav.scrolled {
+      background: rgba(8,8,8,0.95);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 1px 0 rgba(212,175,55,0.2);
+    }
+    .nav-logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+    .nav-logo-main {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--gold);
+      letter-spacing: 0.06em;
+    }
+    .nav-logo-sub {
+      font-size: 0.55rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--ivory-dim);
+      margin-top: 2px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 36px;
+    }
+    .nav-links a {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ivory-dim);
+      transition: color 0.25s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      display: none;
+    }
+    @media (min-width: 768px) {
+      .nav-cta { display: inline-flex; }
+    }
+    .nav-hamburger {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--gold);
+      transition: transform 0.3s, opacity 0.3s;
+    }
+    @media (min-width: 900px) {
+      .nav-hamburger { display: none; }
+    }
+    @media (max-width: 899px) {
+      .nav-links { display: none; }
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      position: fixed;
+      inset: 0;
+      background: rgba(8,8,8,0.98);
+      z-index: 99;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .mobile-menu.open { opacity: 1; pointer-events: all; }
+    .mobile-menu a {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      color: var(--ivory);
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+
+    /* ─────────────────────────────────────────────
+       HERO
+    ───────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://picsum.photos/seed/premium-wagyu-steak/1600/1000');
+      background-size: cover;
+      background-position: center 35%;
+      transform: scale(1.05);
+      transition: transform 8s var(--ease-silk);
+    }
+    .hero.loaded .hero-bg { transform: scale(1); }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(8,8,8,0.3) 0%,
+        rgba(8,8,8,0.55) 50%,
+        rgba(8,8,8,0.9) 100%
+      );
+    }
+    .hero-gold-frame {
+      position: absolute;
+      inset: 24px;
+      border: 1px solid rgba(212,175,55,0.2);
+      pointer-events: none;
+    }
+    .hero-gold-frame::before,
+    .hero-gold-frame::after {
+      content: '';
+      position: absolute;
+      width: 40px;
+      height: 40px;
+      border-color: var(--gold);
+      border-style: solid;
+    }
+    .hero-gold-frame::before {
+      top: -1px; left: -1px;
+      border-width: 2px 0 0 2px;
+    }
+    .hero-gold-frame::after {
+      bottom: -1px; right: -1px;
+      border-width: 0 2px 2px 0;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 20px;
+      max-width: 900px;
+    }
+    .hero-badge {
+      display: inline-block;
+      font-size: 0.6rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(212,175,55,0.4);
+      padding: 8px 24px;
+      margin-bottom: 2rem;
+    }
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 10vw, 7rem);
+      font-weight: 400;
+      line-height: 1.0;
+      color: var(--ivory);
+      margin-bottom: 1.5rem;
+      text-shadow: 0 4px 40px rgba(0,0,0,0.5);
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold-light);
+    }
+    .hero-desc {
+      font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+      color: var(--ivory-dim);
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.55rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      animation: bounce 2s ease-in-out infinite;
+    }
+    .hero-scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(6px); }
+    }
+
+    /* ─────────────────────────────────────────────
+       INTRO STRIP
+    ───────────────────────────────────────────── */
+    .intro-strip {
+      background: var(--surface-1);
+      padding: 28px clamp(20px, 5vw, 60px);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1px;
+      border-top: 1px solid rgba(212,175,55,0.15);
+      border-bottom: 1px solid rgba(212,175,55,0.15);
+    }
+    .intro-stat {
+      text-align: center;
+      padding: 20px 16px;
+      position: relative;
+    }
+    .intro-stat + .intro-stat::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 20%; bottom: 20%;
+      width: 1px;
+      background: rgba(212,175,55,0.2);
+    }
+    .intro-stat-num {
+      font-family: var(--font-display);
+      font-size: 2.25rem;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .intro-stat-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--ivory-dim);
+    }
+
+    /* ─────────────────────────────────────────────
+       ABOUT / STORY
+    ───────────────────────────────────────────── */
+    .about {
+      padding: var(--section-pad) clamp(20px, 5vw, 60px);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 64px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    @media (min-width: 900px) {
+      .about { grid-template-columns: 1fr 1fr; align-items: center; }
+    }
+    .about-image-wrap {
+      position: relative;
+    }
+    .about-image-wrap img {
+      height: 520px;
+      object-position: center;
+    }
+    .about-image-accent {
+      position: absolute;
+      bottom: -24px;
+      right: -24px;
+      width: 200px;
+      height: 200px;
+      border: 2px solid var(--gold);
+      z-index: -1;
+    }
+    .about-image-tag {
+      position: absolute;
+      bottom: 24px;
+      left: 24px;
+      background: rgba(8,8,8,0.85);
+      border: 1px solid rgba(212,175,55,0.4);
+      padding: 16px 20px;
+      backdrop-filter: blur(8px);
+    }
+    .about-image-tag-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .about-image-tag-val {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--ivory);
+    }
+    .about-text .section-sub { margin: 0 0 2rem; text-align: left; }
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+    .about-feature {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .about-feature-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .about-feature h4 {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      color: var(--ivory);
+      margin-bottom: 2px;
+    }
+    .about-feature p {
+      font-size: 0.8rem;
+      color: var(--ivory-dim);
+      line-height: 1.5;
+    }
+
+    /* ─────────────────────────────────────────────
+       MENU SECTION
+    ───────────────────────────────────────────── */
+    .menu-section {
+      background: var(--surface-1);
+      padding: var(--section-pad) clamp(20px, 5vw, 60px);
+    }
+    .menu-section .section-title { text-align: center; }
+    .menu-section .section-sub { text-align: center; }
+    .menu-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      border: 1px solid rgba(212,175,55,0.3);
+      width: fit-content;
+      margin: 0 auto 3rem;
+      overflow: hidden;
+    }
+    .menu-tab {
+      padding: 10px 28px;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      background: transparent;
+      color: var(--ivory-dim);
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s;
+      border-right: 1px solid rgba(212,175,55,0.3);
+    }
+    .menu-tab:last-child { border-right: none; }
+    .menu-tab.active, .menu-tab:hover {
+      background: var(--gold);
+      color: var(--black);
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5px;
+      max-width: 1200px;
+      margin: 0 auto;
+      background: rgba(212,175,55,0.1);
+    }
+    .menu-item {
+      background: var(--surface-2);
+      padding: 28px;
+      display: flex;
+      gap: 20px;
+      transition: background 0.25s;
+    }
+    .menu-item:hover { background: var(--surface-3); }
+    .menu-item-img {
+      width: 80px;
+      height: 80px;
+      flex-shrink: 0;
+      object-fit: cover;
+      border: 1px solid rgba(212,175,55,0.2);
+    }
+    .menu-item-info { flex: 1; }
+    .menu-item-name {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      color: var(--ivory);
+      margin-bottom: 4px;
+    }
+    .menu-item-desc {
+      font-size: 0.78rem;
+      color: var(--ivory-dim);
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+    .menu-item-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .menu-item-price {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--gold);
+    }
+    .menu-item-grade {
+      font-size: 0.58rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      background: rgba(212,175,55,0.12);
+      color: var(--gold);
+      padding: 3px 10px;
+      border: 1px solid rgba(212,175,55,0.25);
+    }
+
+    /* ─────────────────────────────────────────────
+       EXPERIENCE SECTION
+    ───────────────────────────────────────────── */
+    .experience {
+      position: relative;
+      padding: var(--section-pad) clamp(20px, 5vw, 60px);
+      overflow: hidden;
+    }
+    .experience-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://picsum.photos/seed/luxury-restaurant-interior/1600/900');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.08;
+    }
+    .experience-inner {
+      position: relative;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+    @media (min-width: 768px) {
+      .experience-inner { grid-template-columns: 1fr 1fr 1fr; }
+    }
+    .exp-card {
+      text-align: center;
+      padding: 40px 24px;
+      border: 1px solid rgba(212,175,55,0.2);
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s;
+    }
+    .exp-card:hover { border-color: var(--gold); }
+    .exp-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .exp-card:hover::before { opacity: 1; }
+    .exp-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .exp-title {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      color: var(--ivory);
+      margin-bottom: 0.75rem;
+    }
+    .exp-desc {
+      font-size: 0.875rem;
+      color: var(--ivory-dim);
+      line-height: 1.7;
+    }
+
+    /* ─────────────────────────────────────────────
+       TESTIMONIALS
+    ───────────────────────────────────────────── */
+    .testimonials {
+      background: var(--surface-1);
+      padding: var(--section-pad) clamp(20px, 5vw, 60px);
+    }
+    .testimonial-track {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .testimonial-card {
+      background: var(--surface-2);
+      padding: 36px;
+      border-bottom: 2px solid var(--gold-dark);
+      position: relative;
+    }
+    .testimonial-quote {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      color: var(--gold);
+      line-height: 0.6;
+      margin-bottom: 1.5rem;
+      opacity: 0.4;
+    }
+    .testimonial-text {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--ivory);
+      line-height: 1.7;
+      margin-bottom: 1.5rem;
+    }
+    .testimonial-stars {
+      color: var(--gold);
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      margin-bottom: 1rem;
+    }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .testimonial-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold-dark);
+      flex-shrink: 0;
+    }
+    .testimonial-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ivory);
+    }
+    .testimonial-role {
+      font-size: 0.7rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+    }
+
+    /* ─────────────────────────────────────────────
+       GALLERY STRIP
+    ───────────────────────────────────────────── */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 220px 220px;
+    }
+    @media (max-width: 767px) {
+      .gallery {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: repeat(3, 180px);
+      }
+    }
+    .gallery-item {
+      overflow: hidden;
+      position: relative;
+    }
+    .gallery-item img {
+      height: 100%;
+      transition: transform 0.6s var(--ease-silk);
+    }
+    .gallery-item:hover img { transform: scale(1.08); }
+    .gallery-item.tall {
+      grid-row: span 2;
+    }
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(8,8,8,0);
+      transition: background 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gallery-item:hover .gallery-overlay {
+      background: rgba(8,8,8,0.4);
+    }
+    .gallery-overlay span {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: all 0.3s 0.05s;
+    }
+    .gallery-item:hover .gallery-overlay span { opacity: 1; transform: translateY(0); }
+
+    /* ─────────────────────────────────────────────
+       RESERVATION CTA
+    ───────────────────────────────────────────── */
+    .reservation {
+      position: relative;
+      padding: var(--section-pad) clamp(20px, 5vw, 60px);
+      text-align: center;
+      overflow: hidden;
+    }
+    .reservation-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://picsum.photos/seed/fine-dining-table/1600/800');
+      background-size: cover;
+      background-position: center 60%;
+    }
+    .reservation-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(8,8,8,0.92), rgba(20,14,4,0.88));
+    }
+    .reservation-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .reservation-inner .section-title { margin-bottom: 0.75rem; }
+    .reservation-inner .section-sub { margin: 0 auto 2.5rem; }
+    .reservation-form {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    @media (min-width: 600px) {
+      .reservation-form { grid-template-columns: 1fr 1fr; }
+    }
+    .form-field {
+      position: relative;
+    }
+    .form-field input,
+    .form-field select {
+      width: 100%;
+      padding: 14px 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(212,175,55,0.3);
+      color: var(--ivory);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      outline: none;
+      transition: border-color 0.25s;
+      appearance: none;
+    }
+    .form-field input::placeholder { color: rgba(200,192,176,0.5); }
+    .form-field select { color: rgba(200,192,176,0.7); }
+    .form-field select option { background: var(--surface-2); color: var(--ivory); }
+    .form-field input:focus,
+    .form-field select:focus { border-color: var(--gold); }
+    .form-submit {
+      grid-column: 1 / -1;
+    }
+    .form-submit .btn { width: 100%; justify-content: center; padding: 16px 36px; }
+
+    /* ─────────────────────────────────────────────
+       AWARDS
+    ───────────────────────────────────────────── */
+    .awards {
+      padding: 60px clamp(20px, 5vw, 60px);
+      background: var(--surface-2);
+    }
+    .awards-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .awards-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 2rem;
+    }
+    .awards-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 40px 60px;
+    }
+    .award-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.55;
+      transition: opacity 0.25s;
+      filter: grayscale(1) brightness(1.6);
+    }
+    .award-item:hover { opacity: 1; filter: none; }
+    .award-icon { font-size: 2rem; color: var(--gold); }
+    .award-name {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ivory-dim);
+    }
+
+    /* ─────────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────────── */
+    .footer {
+      background: var(--black);
+      border-top: 1px solid rgba(212,175,55,0.2);
+      padding: 64px clamp(20px, 5vw, 60px) 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+      max-width: 1200px;
+      margin: 0 auto 48px;
+    }
+    @media (min-width: 768px) {
+      .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; }
+    }
+    .footer-brand .nav-logo-main { font-size: 1.8rem; display: block; margin-bottom: 4px; }
+    .footer-brand p {
+      font-size: 0.825rem;
+      color: var(--ivory-dim);
+      line-height: 1.7;
+      margin-top: 1rem;
+      max-width: 260px;
+    }
+    .footer-socials {
+      display: flex;
+      gap: 12px;
+      margin-top: 1.5rem;
+    }
+    .footer-social {
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(212,175,55,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: var(--ivory-dim);
+      transition: all 0.25s;
+    }
+    .footer-social:hover { border-color: var(--gold); color: var(--gold); }
+    .footer-col h5 {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.25rem;
+    }
+    .footer-col ul li {
+      margin-bottom: 0.75rem;
+    }
+    .footer-col ul li a {
+      font-size: 0.85rem;
+      color: var(--ivory-dim);
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--ivory); }
+    .footer-col address {
+      font-style: normal;
+      font-size: 0.85rem;
+      color: var(--ivory-dim);
+      line-height: 1.8;
+    }
+    .footer-col address strong { color: var(--gold); font-weight: 600; font-size: 0.7rem; letter-spacing: 0.1em; }
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .footer-bottom p {
+      font-size: 0.72rem;
+      color: rgba(200,192,176,0.4);
+      letter-spacing: 0.05em;
+    }
+    .footer-bottom p span { color: var(--gold-dark); }
+
+    /* ─────────────────────────────────────────────
+       SCROLL ANIMATIONS
+    ───────────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s var(--ease-silk), transform 0.7s var(--ease-silk);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+  </style>
+</head>
+<body>
+
+  <!-- ── MOBILE MENU ── -->
+  <nav class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true">
+    <a href="#about" onclick="closeMenu()">เกี่ยวกับเรา</a>
+    <a href="#menu" onclick="closeMenu()">เมนู</a>
+    <a href="#experience" onclick="closeMenu()">ประสบการณ์</a>
+    <a href="#gallery" onclick="closeMenu()">แกลเลอรี่</a>
+    <a href="#reservation" onclick="closeMenu()">จองโต๊ะ</a>
+    <div class="gold-divider" style="width:60px"></div>
+    <a href="tel:+6620001234" style="font-size:1rem;letter-spacing:0.15em;color:var(--gold)">+66 2 000 1234</a>
+  </nav>
+
+  <!-- ── NAV ── -->
+  <header class="nav" id="mainNav" role="banner">
+    <a href="#" class="nav-logo" aria-label="Golden Prime">
+      <span class="nav-logo-main">Golden Prime</span>
+      <span class="nav-logo-sub">Fine Steak &amp; Dining</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#about">เกี่ยวกับเรา</a>
+      <a href="#menu">เมนู</a>
+      <a href="#experience">ประสบการณ์</a>
+      <a href="#gallery">แกลเลอรี่</a>
+    </nav>
+
+    <a href="#reservation" class="btn btn-gold nav-cta">จองโต๊ะ</a>
+
+    <button class="nav-hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+
+    <!-- ── HERO ── -->
+    <section class="hero" id="hero" aria-label="Hero">
+      <div class="hero-bg" id="heroBg"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-gold-frame" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <div class="hero-badge">Bangkok's Premier Steakhouse — Since 2010</div>
+        <h1 class="hero-title">
+          ศิลปะแห่ง<br><em>Wagyu</em>
+        </h1>
+        <p class="hero-desc">
+          สัมผัสความหรูหราของสเต็กระดับโลก คัดสรรเนื้อ Wagyu A5 จากญี่ปุ่น
+          เสิร์ฟในบรรยากาศสุดหรูใจกลางกรุงเทพฯ
+        </p>
+        <div class="hero-actions">
+          <a href="#reservation" class="btn btn-gold">จองโต๊ะวันนี้</a>
+          <a href="#menu" class="btn btn-outline">ดูเมนู</a>
+        </div>
+      </div>
+
+      <div class="hero-scroll" aria-hidden="true">
+        <div class="hero-scroll-line"></div>
+        <span>เลื่อนลง</span>
+      </div>
+    </section>
+
+    <!-- ── INTRO STRIP ── -->
+    <div class="intro-strip" aria-label="Key facts">
+      <div class="intro-stat">
+        <div class="intro-stat-num">A5</div>
+        <div class="intro-stat-label">Wagyu Grade</div>
+      </div>
+      <div class="intro-stat">
+        <div class="intro-stat-num">15+</div>
+        <div class="intro-stat-label">ปีแห่งประสบการณ์</div>
+      </div>
+      <div class="intro-stat">
+        <div class="intro-stat-num">3</div>
+        <div class="intro-stat-label">Michelin Star Awards</div>
+      </div>
+      <div class="intro-stat">
+        <div class="intro-stat-num">98°</div>
+        <div class="intro-stat-label">Perfect Medium-Rare</div>
+      </div>
+    </div>
+
+    <!-- ── ABOUT ── -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="about-image-wrap reveal">
+        <img
+          src="https://picsum.photos/seed/chef-steak-cooking/800/650"
+          alt="เชฟกำลังปรุงสเต็ก"
+          loading="lazy"
+          width="800" height="650"
+        />
+        <div class="about-image-accent" aria-hidden="true"></div>
+        <div class="about-image-tag">
+          <div class="about-image-tag-label">เชฟ Executive</div>
+          <div class="about-image-tag-val">Arnaud Moreau</div>
+        </div>
+      </div>
+
+      <div class="about-text">
+        <p class="eyebrow reveal reveal-delay-1">เรื่องราวของเรา</p>
+        <h2 class="section-title reveal reveal-delay-2" id="about-title">
+          ความหลงใหลใน<br>ความสมบูรณ์แบบ
+        </h2>
+        <p class="section-sub reveal reveal-delay-3" style="text-align:left">
+          Golden Prime คือจุดหมายของผู้รักสเต็กอย่างแท้จริง เราคัดสรรเนื้อ Wagyu A5
+          จาก Kagoshima ประเทศญี่ปุ่น และเนื้อ USDA Prime จากสหรัฐอเมริกา
+          เสิร์ฟโดยเชฟที่ผ่านการฝึกฝนมาจาก Paris และ Tokyo
+        </p>
+        <div class="about-features reveal reveal-delay-4">
+          <div class="about-feature">
+            <div class="about-feature-icon">🥩</div>
+            <div>
+              <h4>เนื้อคุณภาพสูงสุด</h4>
+              <p>Wagyu A5 นำเข้าโดยตรงจากฟาร์มคัดสรรในญี่ปุ่น</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">🔥</div>
+            <div>
+              <h4>เตาไม้โอ๊กแท้</h4>
+              <p>ย่างด้วยถ่านไม้โอ๊กอุณหภูมิสูง 800°C แบบดั้งเดิม</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">🍷</div>
+            <div>
+              <h4>Wine Cellar ส่วนตัว</h4>
+              <p>ไวน์กว่า 500 ป้ายจาก Bordeaux, Burgundy และ Napa</p>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="about-feature-icon">✨</div>
+            <div>
+              <h4>Private Dining</h4>
+              <p>ห้องส่วนตัวสำหรับธุรกิจและงานพิเศษสูงสุด 20 ท่าน</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="gold-divider"></div>
+
+    <!-- ── MENU ── -->
+    <section class="menu-section" id="menu" aria-labelledby="menu-title">
+      <p class="eyebrow reveal">เมนูของเรา</p>
+      <h2 class="section-title reveal reveal-delay-1" id="menu-title">ตัวเลือกสุดหรู</h2>
+      <p class="section-sub reveal reveal-delay-2">
+        ทุกชิ้นคือผลงานชิ้นเอก — คัดสรรและปรุงด้วยความใส่ใจทุกรายละเอียด
+      </p>
+
+      <div class="menu-tabs" role="tablist" aria-label="Menu categories">
+        <button class="menu-tab active" role="tab" aria-selected="true">Signature</button>
+        <button class="menu-tab" role="tab" aria-selected="false">Wagyu</button>
+        <button class="menu-tab" role="tab" aria-selected="false">Seafood</button>
+      </div>
+
+      <div class="menu-grid" role="tabpanel">
+        <article class="menu-item reveal">
+          <img
+            class="menu-item-img"
+            src="https://picsum.photos/seed/ribeye-steak-gold/200/200"
+            alt="Tomahawk Ribeye"
+            loading="lazy"
+            width="80" height="80"
+          />
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Tomahawk Ribeye</h3>
+            <p class="menu-item-desc">เนื้อ USDA Prime อายุ 45 วัน มาพร้อม truffle butter และ roasted garlic</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-price">฿4,200</span>
+              <span class="menu-item-grade">USDA Prime</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-item reveal reveal-delay-1">
+          <img
+            class="menu-item-img"
+            src="https://picsum.photos/seed/wagyu-steak-marble/200/200"
+            alt="Wagyu Tenderloin A5"
+            loading="lazy"
+            width="80" height="80"
+          />
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Wagyu Tenderloin A5</h3>
+            <p class="menu-item-desc">เนื้อสันใน Kagoshima A5 ย่างบนเตาหิน lava stone อุณหภูมิสูง</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-price">฿6,800</span>
+              <span class="menu-item-grade">A5 Wagyu</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-item reveal reveal-delay-2">
+          <img
+            class="menu-item-img"
+            src="https://picsum.photos/seed/beef-wellington-fine/200/200"
+            alt="Beef Wellington"
+            loading="lazy"
+            width="80" height="80"
+          />
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Beef Wellington</h3>
+            <p class="menu-item-desc">เนื้อ tenderloin ห่อด้วย duxelles เห็ดtruffle และ puff pastry ทองคำ</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-price">฿3,600</span>
+              <span class="menu-item-grade">Chef's Special</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-item reveal reveal-delay-3">
+          <img
+            class="menu-item-img"
+            src="https://picsum.photos/seed/dry-aged-steak/200/200"
+            alt="Dry-Aged T-Bone"
+            loading="lazy"
+            width="80" height="80"
+          />
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Dry-Aged T-Bone</h3>
+            <p class="menu-item-desc">บ่มแห้ง 60 วัน รสชาติเข้มข้น เสิร์ฟพร้อม bone marrow butter</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-price">฿5,400</span>
+              <span class="menu-item-grade">60-Day Aged</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-item reveal reveal-delay-1">
+          <img
+            class="menu-item-img"
+            src="https://picsum.photos/seed/lobster-seafood-luxury/200/200"
+            alt="Surf &amp; Turf"
+            loading="lazy"
+            width="80" height="80"
+          />
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Surf &amp; Turf</h3>
+            <p class="menu-item-desc">Wagyu Striploin คู่กับ Maine Lobster ราดซอส champagne beurre blanc</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-price">฿8,200</span>
+              <span class="menu-item-grade">Signature</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="menu-item reveal reveal-delay-2">
+          <img
+            class="menu-item-img"
+            src="https://picsum.photos/seed/chateaubriand-steak/200/200"
+            alt="Chateaubriand"
+            loading="lazy"
+            width="80" height="80"
+          />
+          <div class="menu-item-info">
+            <h3 class="menu-item-name">Chateaubriand</h3>
+            <p class="menu-item-desc">สำหรับ 2 ท่าน เนื้อสันในชิ้นใหญ่ทั้งชิ้น พร้อม béarnaise และ pomme gratin</p>
+            <div class="menu-item-footer">
+              <span class="menu-item-price">฿9,800</span>
+              <span class="menu-item-grade">For Two</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ── EXPERIENCE ── -->
+    <section class="experience" id="experience" aria-labelledby="exp-title">
+      <div class="experience-bg" aria-hidden="true"></div>
+      <div style="text-align:center;margin-bottom:56px;position:relative">
+        <p class="eyebrow reveal">ทำไมต้อง Golden Prime</p>
+        <h2 class="section-title reveal reveal-delay-1" id="exp-title">ประสบการณ์ที่ไม่มีวันลืม</h2>
+      </div>
+      <div class="experience-inner">
+        <div class="exp-card reveal">
+          <div class="exp-icon">🏆</div>
+          <h3 class="exp-title">รางวัลระดับโลก</h3>
+          <p class="exp-desc">
+            ได้รับ Michelin Star 3 ดาวติดต่อกัน 5 ปี และ Asia's 50 Best Restaurants
+            ยืนยันคุณภาพในระดับสากล
+          </p>
+        </div>
+        <div class="exp-card reveal reveal-delay-1">
+          <div class="exp-icon">🥂</div>
+          <h3 class="exp-title">Wine Pairing สุดพิเศษ</h3>
+          <p class="exp-desc">
+            sommelier ผู้เชี่ยวชาญพร้อมแนะนำไวน์ที่เหมาะสมกับทุกจาน
+            จาก wine cellar กว่า 500 ป้ายฉลาก
+          </p>
+        </div>
+        <div class="exp-card reveal reveal-delay-2">
+          <div class="exp-icon">🕯️</div>
+          <h3 class="exp-title">บรรยากาศส่วนตัว</h3>
+          <p class="exp-desc">
+            ตกแต่งด้วยเสาทองและแสงเทียนนุ่มนวล สร้างบรรยากาศโรแมนติก
+            เหมาะสำหรับทุกโอกาสพิเศษ
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── GALLERY ── -->
+    <section class="gallery" id="gallery" aria-label="Photo gallery">
+      <div class="gallery-item tall">
+        <img src="https://picsum.photos/seed/steak-restaurant-interior/600/900" alt="ภายในร้าน" loading="lazy" width="600" height="900" />
+        <div class="gallery-overlay"><span>บรรยากาศร้าน</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://picsum.photos/seed/wagyu-closeup-plate/600/440" alt="Wagyu closeup" loading="lazy" width="600" height="440" />
+        <div class="gallery-overlay"><span>Wagyu A5</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://picsum.photos/seed/wine-cellar-dark/600/440" alt="Wine cellar" loading="lazy" width="600" height="440" />
+        <div class="gallery-overlay"><span>Wine Cellar</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://picsum.photos/seed/chef-fine-dining/600/440" alt="เชฟ" loading="lazy" width="600" height="440" />
+        <div class="gallery-overlay"><span>Executive Chef</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://picsum.photos/seed/dessert-chocolate-gold/600/440" alt="Dessert" loading="lazy" width="600" height="440" />
+        <div class="gallery-overlay"><span>Signature Dessert</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://picsum.photos/seed/private-dining-room/600/440" alt="Private dining" loading="lazy" width="600" height="440" />
+        <div class="gallery-overlay"><span>Private Dining</span></div>
+      </div>
+      <div class="gallery-item">
+        <img src="https://picsum.photos/seed/cocktail-bar-dark/600/440" alt="Bar" loading="lazy" width="600" height="440" />
+        <div class="gallery-overlay"><span>Cocktail Bar</span></div>
+      </div>
+    </section>
+
+    <!-- ── TESTIMONIALS ── -->
+    <section class="testimonials" aria-labelledby="review-title">
+      <p class="eyebrow text-center reveal">เสียงจากลูกค้า</p>
+      <h2 class="section-title text-center reveal reveal-delay-1" id="review-title">รีวิวจากใจ</h2>
+      <div class="gold-line reveal reveal-delay-2" style="margin-bottom:3rem"></div>
+
+      <div class="testimonial-track">
+        <div class="testimonial-card reveal">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">
+            Wagyu A5 ที่นี่เหนือกว่าทุกร้านที่เคยลองมา ทั้งในโตเกียวและปารีส
+            เนื้อนุ่มอย่างไม่น่าเชื่อ บรรยากาศหรูหราสมกับราคา
+          </p>
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-author">
+            <img class="testimonial-avatar" src="https://picsum.photos/seed/reviewer-thai-lady/100/100" alt="Wanlaya P." width="44" height="44" />
+            <div>
+              <div class="testimonial-name">Wanlaya Pattanawong</div>
+              <div class="testimonial-role">Food Critic, BK Magazine</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal reveal-delay-1">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">
+            The Chateaubriand for two was the highlight of our anniversary dinner.
+            Exceptional service, perfect wine pairing, and an atmosphere unlike anywhere else in Bangkok.
+          </p>
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-author">
+            <img class="testimonial-avatar" src="https://picsum.photos/seed/reviewer-man-suit/100/100" alt="James T." width="44" height="44" />
+            <div>
+              <div class="testimonial-name">James Thornton</div>
+              <div class="testimonial-role">CEO, Asia Pacific Group</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal reveal-delay-2">
+          <div class="testimonial-quote">"</div>
+          <p class="testimonial-text">
+            ร้านที่ดีที่สุดสำหรับดีลธุรกิจสำคัญ ห้อง Private Dining สุดปัง
+            ทีมงานมืออาชีพมากๆ จัดให้ครบทุกความต้องการ จะกลับมาอีกแน่นอน
+          </p>
+          <div class="testimonial-stars">★★★★★</div>
+          <div class="testimonial-author">
+            <img class="testimonial-avatar" src="https://picsum.photos/seed/reviewer-businessman-asia/100/100" alt="Krirk S." width="44" height="44" />
+            <div>
+              <div class="testimonial-name">Krirk Somboonthum</div>
+              <div class="testimonial-role">Managing Director, TH Holdings</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── AWARDS ── -->
+    <div class="awards">
+      <div class="awards-inner">
+        <div class="awards-label">รางวัลและการยอมรับ</div>
+        <div class="awards-grid">
+          <div class="award-item">
+            <div class="award-icon">⭐</div>
+            <div class="award-name">Michelin 3 Stars</div>
+          </div>
+          <div class="award-item">
+            <div class="award-icon">🏅</div>
+            <div class="award-name">Asia's 50 Best</div>
+          </div>
+          <div class="award-item">
+            <div class="award-icon">🌟</div>
+            <div class="award-name">Forbes Travel 5-Star</div>
+          </div>
+          <div class="award-item">
+            <div class="award-icon">🍽️</div>
+            <div class="award-name">Thailand Tatler Award</div>
+          </div>
+          <div class="award-item">
+            <div class="award-icon">🏆</div>
+            <div class="award-name">Wine Spectator Award</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── RESERVATION ── -->
+    <section class="reservation" id="reservation" aria-labelledby="res-title">
+      <div class="reservation-bg" role="img" aria-label="Fine dining table setup"></div>
+      <div class="reservation-overlay"></div>
+      <div class="reservation-inner">
+        <p class="eyebrow reveal">จองโต๊ะ</p>
+        <h2 class="section-title reveal reveal-delay-1" id="res-title">
+          เริ่มประสบการณ์<br><em style="font-style:italic;color:var(--gold-light)">ที่ไม่มีวันลืม</em>
+        </h2>
+        <p class="section-sub reveal reveal-delay-2">
+          จองโต๊ะล่วงหน้าเพื่อรับประกันที่นั่งที่ดีที่สุด
+          และประสบการณ์บริการส่วนตัวจากทีมงานของเรา
+        </p>
+        <form class="reservation-form reveal reveal-delay-3" action="#" method="post" novalidate>
+          <div class="form-field">
+            <label for="r-name" class="sr-only">ชื่อ-นามสกุล</label>
+            <input type="text" id="r-name" name="name" placeholder="ชื่อ-นามสกุล" required autocomplete="name" />
+          </div>
+          <div class="form-field">
+            <label for="r-phone" class="sr-only">เบอร์โทรศัพท์</label>
+            <input type="tel" id="r-phone" name="phone" placeholder="เบอร์โทรศัพท์" required autocomplete="tel" />
+          </div>
+          <div class="form-field">
+            <label for="r-date" class="sr-only">วันที่</label>
+            <input type="date" id="r-date" name="date" required />
+          </div>
+          <div class="form-field">
+            <label for="r-time" class="sr-only">เวลา</label>
+            <select id="r-time" name="time" required>
+              <option value="" disabled selected>เลือกเวลา</option>
+              <option value="18:00">18:00</option>
+              <option value="18:30">18:30</option>
+              <option value="19:00">19:00</option>
+              <option value="19:30">19:30</option>
+              <option value="20:00">20:00</option>
+              <option value="20:30">20:30</option>
+              <option value="21:00">21:00</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="r-guests" class="sr-only">จำนวนผู้ร่วมรับประทาน</label>
+            <select id="r-guests" name="guests" required>
+              <option value="" disabled selected>จำนวนผู้ร่วมรับประทาน</option>
+              <option value="2">2 ท่าน</option>
+              <option value="3">3 ท่าน</option>
+              <option value="4">4 ท่าน</option>
+              <option value="5">5 ท่าน</option>
+              <option value="6">6 ท่าน</option>
+              <option value="private">7+ (Private Dining)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="r-occasion" class="sr-only">โอกาสพิเศษ</label>
+            <select id="r-occasion" name="occasion">
+              <option value="" disabled selected>โอกาสพิเศษ (ถ้ามี)</option>
+              <option value="anniversary">วันครบรอบ</option>
+              <option value="birthday">วันเกิด</option>
+              <option value="business">Business Dinner</option>
+              <option value="proposal">ขอแต่งงาน</option>
+              <option value="other">อื่นๆ</option>
+            </select>
+          </div>
+          <div class="form-submit">
+            <button type="submit" class="btn btn-gold">
+              <span>ยืนยันการจอง</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </form>
+        <p style="font-size:0.75rem;color:var(--ivory-dim);margin-top:1.25rem;opacity:0.7">
+          หรือโทรจองได้ที่ <a href="tel:+6620001234" style="color:var(--gold)">+66 2 000 1234</a>
+          ทุกวัน 10:00–22:00 น.
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <span class="nav-logo-main">Golden Prime</span>
+        <span class="nav-logo-sub" style="display:block;margin-top:4px;font-size:0.55rem;letter-spacing:0.3em;text-transform:uppercase;color:var(--ivory-dim)">Fine Steak &amp; Dining</span>
+        <p>
+          สเต็กเฮ้าส์ระดับโลกใจกลางกรุงเทพฯ คัดสรรเฉพาะวัตถุดิบที่ดีที่สุด
+          เพื่อมอบประสบการณ์ที่ไม่มีวันลืม
+        </p>
+        <div class="footer-socials">
+          <a href="#" class="footer-social" aria-label="Instagram">IG</a>
+          <a href="#" class="footer-social" aria-label="Facebook">FB</a>
+          <a href="#" class="footer-social" aria-label="Line">LN</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>เมนู</h5>
+        <ul>
+          <li><a href="#menu">Signature Steaks</a></li>
+          <li><a href="#menu">Wagyu Collection</a></li>
+          <li><a href="#menu">Seafood</a></li>
+          <li><a href="#menu">Wine &amp; Spirits</a></li>
+          <li><a href="#menu">Desserts</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>ร้านของเรา</h5>
+        <ul>
+          <li><a href="#about">เกี่ยวกับเรา</a></li>
+          <li><a href="#experience">Private Dining</a></li>
+          <li><a href="#">Events &amp; Catering</a></li>
+          <li><a href="#">Gift Vouchers</a></li>
+          <li><a href="#">ร่วมงานกับเรา</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h5>ติดต่อเรา</h5>
+        <address>
+          <strong>ที่อยู่</strong><br>
+          123 Wireless Road, Lumphini<br>
+          Pathumwan, Bangkok 10330<br><br>
+          <strong>เปิดบริการ</strong><br>
+          จ–ศ: 18:00 – 23:00<br>
+          ส–อ: 17:30 – 23:30<br><br>
+          <strong>โทรศัพท์</strong><br>
+          <a href="tel:+6620001234" style="color:var(--gold)">+66 2 000 1234</a>
+        </address>
+      </div>
+    </div>
+
+    <div class="gold-divider"></div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Golden Prime. All rights reserved. สงวนลิขสิทธิ์ทุกประการ</p>
+      <p>Designed with <span>♦</span> in Bangkok</p>
+    </div>
+  </footer>
+
+  <!-- ── SCRIPTS ── -->
+  <script>
+    // ── Nav scroll ──
+    const nav = document.getElementById('mainNav');
+    const hero = document.getElementById('hero');
+    function updateNav() {
+      nav.classList.toggle('scrolled', window.scrollY > 60);
+    }
+    window.addEventListener('scroll', updateNav, { passive: true });
+    updateNav();
+
+    // ── Hero load animation ──
+    hero.classList.add('loaded');
+
+    // ── Hamburger / Mobile menu ──
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    function openMenu() {
+      mobileMenu.classList.add('open');
+      hamburger.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeMenu() {
+      mobileMenu.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    }
+    hamburger.addEventListener('click', () => {
+      mobileMenu.classList.contains('open') ? closeMenu() : openMenu();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeMenu();
+    });
+
+    // ── Scroll reveal ──
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => observer.observe(el));
+
+    // ── Menu tabs (progressive enhancement) ──
+    const tabs = document.querySelectorAll('.menu-tab');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected', 'false'); });
+        tab.classList.add('active');
+        tab.setAttribute('aria-selected', 'true');
+      });
+    });
+
+    // ── Form submission ──
+    const form = document.querySelector('.reservation-form');
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const btn = form.querySelector('[type=submit]');
+      const original = btn.innerHTML;
+      btn.innerHTML = '<span>กำลังส่งข้อมูล…</span>';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.innerHTML = '<span>✓ จองเรียบร้อย เราจะติดต่อกลับเร็วๆ นี้</span>';
+        btn.style.background = 'linear-gradient(135deg, #2d5a27, #3d7a35)';
+        btn.style.color = '#fff';
+      }, 1200);
+    });
+
+    // ── Set min date for reservation ──
+    const dateInput = document.getElementById('r-date');
+    if (dateInput) {
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, '0');
+      const dd = String(today.getDate()).padStart(2, '0');
+      dateInput.min = `${yyyy}-${mm}-${dd}`;
+    }
+  </script>
+</body>
+</html>
